@@ -1,4 +1,4 @@
-const CACHE='teetrip-v1-20261226-r2', DATA='teetrip-catalog-v1';
+const CACHE='teetrip-v1-20261226-r3', DATA='teetrip-catalog-v1';
 const app=['./','./index.html','./style.css','./app.js','./manifest.json','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/golf.webp','./assets/golf-card.webp','./assets/stay-card.webp','./assets/transport-card.webp','./assets/resto-card.webp','./assets/activity-card.webp','./assets/practice-card.webp','./sources.html','./assets/playfair-display-regular.ttf','./assets/playfair-display-italic.ttf','./data/index.json','./data/cities.json','./data/golf-extra.json.gz'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(app)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k!==DATA&&k.startsWith('teetrip-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
